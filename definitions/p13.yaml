@@ -1,5 +1,5 @@
 id: 13
-type: DepreciatedPolicyDefinition #cloud mode policy
+type: DeprecatedPolicyDefinition #cloud mode policy
 metadata:
   policyName: "Scorecard Branch Protection Policy"
   category: "OpsMx Scorecard"
