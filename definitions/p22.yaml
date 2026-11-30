@@ -1,5 +1,5 @@
 id: 22
-type: DepricatedPolicyDefinition #cloud mode policy
+type: DepreciatedPolicyDefinition #cloud mode policy
 metadata:
   policyName: "Scorecard Maintained Policy"
   category: "OpsMx Scorecard"
