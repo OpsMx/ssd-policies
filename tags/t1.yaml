@@ -2,6 +2,6 @@ type: Tag
 metadata:
   id: 1
   tagName: "PolicyCategory"
-  tagValue: "Git Security Posture"
+  tagValue: "SCM Security Posture"
   tagDescription: ""
   createdBy: "system"

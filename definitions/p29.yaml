@@ -2,7 +2,7 @@ id: 29
 type: PolicyDefinition
 metadata:
   policyName: "Scorecard Vulnerabilities Policy"
-  category: "OpsMx Scorecard"
+  category: "SCM Security Posture"
   stage: "source"
   description: "This determines whether the project has Open, Unfixed Vulnerabilities in its Own codebase."
   scheduled_policy: false

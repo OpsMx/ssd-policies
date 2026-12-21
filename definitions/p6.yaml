@@ -2,7 +2,7 @@ id: 6
 type: PolicyDefinition
 metadata:
   policyName: "Repository 2FA Policy"
-  category: "Git Security Posture"
+  category: "SCM Security Posture"
   stage: "source"
   description: "Repositories should be protected based on 2FA authentication"
   scheduled_policy: false

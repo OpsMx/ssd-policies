@@ -2,7 +2,7 @@ id: 292
 type: PolicyDefinition
 metadata:
   policyName: "Gitlab Build Webhook SSL/TLS Policy"
-  category: "Git Security Posture"
+  category: "SCM Security Posture"
   stage: "build"
   description: "Webhooks should use SSL/TLS."
   scheduled_policy: false
