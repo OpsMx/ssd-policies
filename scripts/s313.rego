@@ -31,6 +31,17 @@ request = {
 }
 
 response = http.send(request)
+
+# Remediation advice ToolChain stores in the report once per license (LicenseAdvice),
+# referenced from each license entry by AdviceKey.
+license_advice := object.get(response.body, "LicenseAdvice", {})
+
+# license_suggestion returns the stored advice for a license, or the generic suggestion
+# when there is none.
+license_suggestion(key) = sugg {
+	sugg := license_advice[key].Suggestion
+	sugg != ""
+} else = "Please associate appropriate licenses with code repository and its package dependencies."
 results := response.body.Results
 
 licenses = [{
@@ -39,7 +50,8 @@ licenses = [{
     "Category": results[idx1].Licenses[idx2].Category,
     "PkgName": results[idx1].Licenses[idx2].PkgName,
     "Name": results[idx1].Licenses[idx2].Name,
-    "FilePath": results[idx1].Licenses[idx2].FilePath
+    "FilePath": results[idx1].Licenses[idx2].FilePath,
+    "AdviceKey": object.get(results[idx1].Licenses[idx2], "AdviceKey", "")
 } |
     some idx1
     count(results[idx1].Licenses) > 0
@@ -66,7 +78,7 @@ deny[{"alertTitle": title, "alertMsg": msg, "suggestion": sugg, "error": error, 
 		some i in high_severity_licenses_without_exception
 		title := sprintf("Code License Scan: Target: %v / Package: %v/ License: %v/ Category: %v", [i.Target, i.PkgName, i.Name, i.Category])
 		msg := sprintf("Code License Scan: High Severity License: %v found to be associated with repository %v:%v.",[i.Name, input.metadata.owner, input.metadata.repository])
-		sugg := "Please associate appropriate licenses with code repository and its package dependencies."
+		sugg := license_suggestion(i.AdviceKey)
 		error := ""
 		alertStatus := "active" 
 		exception := ""
@@ -77,7 +89,7 @@ deny[{"alertTitle": title, "alertMsg": msg, "suggestion": sugg, "error": error, 
 		some j in high_severity_licenses_with_exception
 		title := sprintf("Code License Scan: Target: %v / Package: %v/ License: %v/ Category: %v", [j.Target, j.PkgName, j.Name, j.Category])
 		msg := sprintf("Code License Scan: High Severity License: %v found to be associated with repository %v:%v.",[j.Name, input.metadata.owner, input.metadata.repository])
-		sugg := "Please associate appropriate licenses with code repository and its package dependencies."
+		sugg := license_suggestion(j.AdviceKey)
 		error := ""
 		exception_cause := j.Name
 		alertStatus = "exception"
