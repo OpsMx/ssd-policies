@@ -2,7 +2,7 @@ id: 287
 type: PolicyDefinition
 metadata:
   policyName: "Gitlab Minimum Reviewers Policy"
-  category: "Git Security Posture"
+  category: "SCM Security Posture"
   stage: "source"
   description: "Pushed code should be reviewed by a minimum number of users as defined in the policy."
   scheduled_policy: false

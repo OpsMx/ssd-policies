@@ -1,7 +1,0 @@
-type: Tag
-metadata:
-  id: 4
-  tagName: "policyCategory"
-  tagValue: "OpsMx Scorecard"
-  tagDescription: ""
-  createdBy: "system"
