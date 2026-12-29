@@ -96,5 +96,9 @@ solution_or_default(issue) = sugg {
 
 impact_payloads(issue) = impacts {
 	raw_impacts := object.get(issue, "impacts", [])
-	impacts := [{"httpMessage": object.get(raw_impacts[i], "httpMessage", null)} | some i]
+	impacts := [impact_reference(raw_impacts[i]) | some i]
 }
+
+# keeps what is needed to show an impact and to look up its HTTP message in the report.
+# httpMessage is only present in reports that still embed it.
+impact_reference(impact) = object.filter(impact, {"messageId", "method", "url", "confidence", "evidence", "other", "httpMessage"})
